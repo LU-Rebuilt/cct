@@ -1,0 +1,5 @@
+build*/
+*.hkx
+*.lxf
+*.lxfml
+*.zip
