@@ -132,7 +132,8 @@ Stats verify(Bytes bytes,const std::vector<Hkx::RigidBodyInfo>* expected) {
 Stats inspect(Bytes bytes) { return verify(bytes,nullptr); }
 
 Result build(Bytes source,Bytes database) {
-    auto xml=brick_xml(source,64u<<20);
+    constexpr size_t maxBytes=64u<<20;
+    auto xml=brick_xml(source,maxBytes);
     auto file=placed_bricks(xml);
     if (file.format!=LxfmlFormat::Bricks || file.bricks.empty()) throw Error("expected LXFML Bricks");
     std::map<int,std::vector<BrickCollider>> designs;
@@ -147,7 +148,7 @@ Result build(Bytes source,Bytes database) {
             check_frame(bone);
             auto [it,fresh]=designs.try_emplace(part.design_id);
             if (fresh) {
-                it->second=brick_colliders(brick_definition(database,part.design_id,database.size()));
+                it->second=brick_colliders(brick_definition(database,part.design_id,maxBytes));
                 if (it->second.empty()) throw Error("no authored collision");
             }
             for (const auto& def:it->second) {

@@ -43,6 +43,7 @@ with TemporaryDirectory() as temp:
     assert stats["bodies"] == 2 and stats["parts"] == 129
     target = source.with_suffix(".hkx")
     data = target.read_bytes()
+    subprocess.run([sys.argv[2], target], check=True)
     info = run("inspect", target)
     assert info["boxes"] == info["spheres"] == 129
     assert info["otherShapes"] == info["moppTrees"] == 0

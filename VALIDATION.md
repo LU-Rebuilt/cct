@@ -1,7 +1,7 @@
 # Collision validation
 
 The Windows x64 Release build passed the synthetic tests and successfully converted
-16 multi-part architectural models and 137 original property models. Every output
+16 multi-part architectural models and 760 original property models. Every output
 passed structural and primitive readback. The reference comparisons show that CCT
 preserves most original primitive placements but generates more shapes overall.
 
@@ -14,7 +14,11 @@ files contained 18,154 boxes and nine spheres. The largest had 5,521 boxes.
 
 ## Reference comparison
 
-The 137 reference files contained 18,947 boxes and one sphere. CCT produced 21,611
+All 760 original files opened in the inspector. Counts of both boxes and spheres
+agreed for 367 of the 760 pairs. Matching counts alone cannot establish matching geometry.
+
+In the 137-model subset examined in detail, the originals contained 18,947 boxes
+and one sphere. CCT produced 21,611
 boxes and 15 spheres from the corresponding model sources and a local client database.
 Primitive counts agreed for 86 files. The original files had 1,658 MOPP trees.
 The generated files contained 186 unaccelerated bodies.
