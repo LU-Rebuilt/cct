@@ -10,7 +10,7 @@ if(NOT TARGET lu_assets)
     FetchContent_Declare(pugixml GIT_REPOSITORY https://github.com/zeux/pugixml.git
         GIT_TAG db78afc2b7d8f043b4bc6b185635d949ea2ed2a8)
     FetchContent_Declare(lu_assets GIT_REPOSITORY https://github.com/LU-Rebuilt/lu-assets.git
-        GIT_TAG c95b2a205b3fe22f49a6dc2bc6f033e402732369 GIT_SUBMODULES "" SOURCE_SUBDIR unused)
+        GIT_TAG 910d99f99ec45a4b11526b8694085af3538fae57 GIT_SUBMODULES "" SOURCE_SUBDIR unused)
     FetchContent_MakeAvailable(zlib pugixml lu_assets)
     set(src "${lu_assets_SOURCE_DIR}/src")
     add_library(lu_assets STATIC
